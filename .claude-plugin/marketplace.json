@@ -1,0 +1,12 @@
+{
+  "name": "nemu-memory",
+  "owner": { "name": "nemu" },
+  "metadata": { "description": "Project memory for Claude Code, shared with Codex, Cursor and any MCP app" },
+  "plugins": [
+    {
+      "name": "nemu-memory",
+      "source": "./plugin",
+      "description": "Project memory that follows you across computers and coding agents, with /remember and /inspo"
+    }
+  ]
+}

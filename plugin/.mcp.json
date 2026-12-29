@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "nemu": { "type": "http", "url": "https://app.nemu.cc/api/mcp?toolkits=context" }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "nemu-memory",
+  "version": "1.0.0",
+  "description": "Project memory that follows you across computers and coding agents, with /remember and /inspo",
+  "author": { "name": "nemu" },
+  "homepage": "https://nemu.cc/memory",
+  "privacyPolicyUrl": "https://nemu.cc/privacy",
+  "license": "MIT"
+}

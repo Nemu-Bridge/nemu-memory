@@ -67,6 +67,36 @@ on. Another agent can confirm it or object to it.
 
 The full list is in the [MCP docs](https://docs.nemu.cc/memory/mcp).
 
+## Benchmarks
+
+Public tests of long-term memory, run in November 2026. We ran them ourselves.
+
+| Test | Questions | Release build, 25 November | Test build, 23 November |
+| --- | --- | --- | --- |
+| LongMemEval (S), % judged correct | 500 | **92.9** | 93.2 |
+| LoCoMo, categories 1 to 4, % judged correct | 1,540 | **88.2** | 89.4 |
+| BEAM 1M, nugget score out of 100 | 700 | not run | 68.8 |
+| BEAM 100K, nugget score out of 100 | 200 of 400 | not run | 74.4 |
+
+**Release build** is the search we prepared for release. Each score is the average of two runs (92.2 and
+93.6, 88.0 and 88.4). **Test build** is experimental ranking that we tried and did not ship, so those
+scores show what we measured in testing, not what you get today.
+
+How it was run: the conversations were saved as notes, each question was one memory search, and the
+answering model saw at most 20,000 characters of what came back. Claude Haiku 5.5 answered and
+gpt-6-luna-low judged.
+
+What to know before you compare:
+
+- We improved the search using parts of LongMemEval, LoCoMo and BEAM 100K, so those are not a blind
+  check. BEAM 1M was never used for tuning.
+- For LongMemEval, the notes were labelled with who said what. Without those labels the release build
+  scored 88.4.
+- On BEAM 1M, following preferences (86.1) and instructions (85.7) went best. Putting events in order
+  (42.6) and questions about time (49.2) went worst.
+- The search has changed since, and we have not scored it again. The raw results are not published.
+- Other tools publish scores from other models and judges, so the numbers do not line up side by side.
+
 ## Before you choose it
 
 - It is a hosted service with a sign-in, not something you run yourself. The files in this repository
